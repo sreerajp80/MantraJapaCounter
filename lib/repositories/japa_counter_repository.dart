@@ -1,6 +1,5 @@
-import 'dart:async';
-
 import 'package:sqflite/sqflite.dart';
+import 'package:mantra_japa_counter/core/utils/day.dart';
 import 'package:mantra_japa_counter/models/counter.dart';
 import 'package:mantra_japa_counter/models/daily_summary.dart';
 import 'package:mantra_japa_counter/models/export_data.dart';
@@ -130,18 +129,6 @@ class JapaCounterRepository {
   Future<List<Counter>> getAllCounters() async {
     final rows = await _db.query('counters', orderBy: 'createdAt DESC');
     return rows.map(Counter.fromMap).toList();
-  }
-
-  /// Stream of all counters. Re-emits on every mutation via the returned
-  /// [StreamController]. Callers must call [watchCounters] and listen.
-  Stream<List<Counter>> watchCounters() {
-    final controller = StreamController<List<Counter>>.broadcast();
-    _refreshCounterStream(controller);
-    return controller.stream;
-  }
-
-  Future<void> _refreshCounterStream(StreamController<List<Counter>> c) async {
-    c.add(await getAllCounters());
   }
 
   Future<Counter?> getCounterById(String id) async {
@@ -290,9 +277,7 @@ class JapaCounterRepository {
 
     final grouped = <String, List<JapaSession>>{};
     for (final s in sessions) {
-      final dt = DateTime.fromMillisecondsSinceEpoch(s.timestamp);
-      final key = _formatDate(dt);
-      grouped.putIfAbsent(key, () => []).add(s);
+      grouped.putIfAbsent(localDayKey(s.timestamp), () => []).add(s);
     }
 
     return grouped.entries.map((e) {
@@ -370,9 +355,14 @@ class JapaCounterRepository {
 
   /// Imports only the selected counters (by [counterIds]) and their sessions.
   ///
-  /// Uses upsert (replace on conflict) so existing counters with matching IDs
-  /// are updated, while other counters remain untouched. This is the "merge"
-  /// strategy — no existing data is deleted.
+  /// A chosen counter that already exists on this phone is replaced by the
+  /// received copy: its old sessions are deleted first, then the received
+  /// counter and sessions are written. Counters that were not chosen are not
+  /// touched. All in one transaction, so a failure changes nothing.
+  ///
+  /// The old sessions are deleted on purpose here. Do not rely on
+  /// `INSERT OR REPLACE` + `ON DELETE CASCADE` for that: it only works while
+  /// foreign keys are on, and it hides what the code does.
   Future<void> importSelectedData(
     ExportData data,
     List<String> counterIds,
@@ -390,6 +380,11 @@ class JapaCounterRepository {
     await _db.transaction((txn) async {
       final now = DateTime.now().millisecondsSinceEpoch;
       for (final c in selectedCounters) {
+        await txn.delete(
+          'japa_sessions',
+          where: 'counterId = ?',
+          whereArgs: [c.id],
+        );
         final fixed = c.startDate == 0
             ? c.copyWith(startDate: c.createdAt > 0 ? c.createdAt : now)
             : c;
@@ -415,24 +410,5 @@ class JapaCounterRepository {
   static int _todayStartMs() {
     final now = DateTime.now();
     return DateTime(now.year, now.month, now.day).millisecondsSinceEpoch;
-  }
-
-  static String _formatDate(DateTime dt) {
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    final day = dt.day.toString().padLeft(2, '0');
-    return '${months[dt.month - 1]} $day, ${dt.year}';
   }
 }

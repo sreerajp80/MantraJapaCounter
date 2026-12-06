@@ -173,6 +173,58 @@ void main() {
     expect(await dbTotal(), 3);
   });
 
+  test('undo, then the app is killed in the background: history drops '
+      'the undone taps', () async {
+    final container = newContainer();
+    final notifier = container.read(countingNotifierProvider('c1').notifier);
+    await notifier.init();
+
+    for (var i = 0; i < 25; i++) {
+      await notifier.tap();
+    }
+    // Leave and come back: all 25 taps are now stored in the DB.
+    await notifier.onPause();
+    notifier.onResume();
+    expect(await dbTotal(), 25);
+
+    for (var i = 0; i < 10; i++) {
+      await notifier.decrement(); // down to 15
+    }
+    await notifier.onPause(); // the app goes to the background
+    container.dispose(); // ...and Android kills it
+
+    expect(await dbTotal(), 15);
+
+    // Next app start: recovery must not bring the undone taps back.
+    await SessionRecoveryService(
+      JapaCounterRepository(db),
+      SettingsRepository(prefs),
+    ).recoverIfNeeded();
+    expect(await dbTotal(), 15);
+
+    final again = newContainer();
+    await again.read(countingNotifierProvider('c1').notifier).init();
+    expect(again.read(countingNotifierProvider('c1')).session!.tapCount, 15);
+    expect(again.read(countingNotifierProvider('c1')).liveLifetimeTotal, 15);
+    again.dispose();
+    expect(await dbTotal(), 15);
+  });
+
+  test('an undo is saved at once, without waiting for a batch', () async {
+    final container = newContainer();
+    final notifier = container.read(countingNotifierProvider('c1').notifier);
+    await notifier.init();
+
+    for (var i = 0; i < 25; i++) {
+      await notifier.tap();
+    }
+    await notifier.decrement(); // 24
+    // No onPause: as if the app crashed right after the undo.
+    expect(await dbTotal(), 24);
+    expect(SettingsRepository(prefs).getActiveSession('c1')!.tapCount, 24);
+    container.dispose();
+  });
+
   test('prefs session id matches the DB row after going to zero', () async {
     final container = newContainer();
     final notifier = container.read(countingNotifierProvider('c1').notifier);

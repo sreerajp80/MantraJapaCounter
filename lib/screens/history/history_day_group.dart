@@ -1,13 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mantra_japa_counter/core/constants/app_constants.dart';
+import 'package:mantra_japa_counter/core/utils/day.dart';
 import 'package:mantra_japa_counter/theme/theme.dart';
 import 'package:mantra_japa_counter/l10n/app_localizations.dart';
 import 'package:mantra_japa_counter/models/daily_summary.dart';
 import 'package:mantra_japa_counter/models/japa_session.dart';
 import 'package:mantra_japa_counter/providers/app_providers.dart';
 import 'package:mantra_japa_counter/providers/history_provider.dart';
-import 'package:mantra_japa_counter/core/utils/mala.dart';
+import 'package:mantra_japa_counter/core/utils/mala_text.dart';
 import 'package:mantra_japa_counter/screens/history/history_session_row.dart';
 
 // ─── Day group ───────────────────────────────────────────────────────────────
@@ -53,7 +54,11 @@ class _HistoryDayGroupState extends ConsumerState<HistoryDayGroup> {
   @override
   Widget build(BuildContext context) {
     final summary = widget.summary;
-    final dayMalas = malaForCount(summary.totalCount, widget.counterMalaSize);
+    final dayMalas = malaDoneText(
+      widget.l,
+      summary.totalCount,
+      widget.counterMalaSize,
+    );
     final goalProgress = widget.counterGoal > 0
         ? (widget.dayCumulativeTotal / widget.counterGoal * 100).clamp(
             0.0,
@@ -127,7 +132,10 @@ class _HistoryDayGroupState extends ConsumerState<HistoryDayGroup> {
                                     child: Text(
                                       widget.isToday
                                           ? widget.l.today
-                                          : summary.date,
+                                          : formatDayHeading(
+                                              summary.day!,
+                                              widget.l.localeName,
+                                            ),
                                       style: AppTheme.sans(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w600,
@@ -167,36 +175,41 @@ class _HistoryDayGroupState extends ConsumerState<HistoryDayGroup> {
                           ],
                         ),
                         const SizedBox(height: 6),
-                        Row(
+                        // Wrap, not Row: the longer mala text
+                        // (Sanskrit adds the unfinished mala) moves the last item to
+                        // a new line instead of overflowing.
+                        Wrap(
+                          spacing: 14,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             _Pair(
                               label: widget.l.labelChants,
                               value: summary.totalCount.toString(),
                             ),
-                            if (widget.counterMalaSize > 0) ...[
-                              const SizedBox(width: 14),
-                              _Pair(
-                                label: widget.l.labelMala,
-                                value: dayMalas.toString(),
-                              ),
-                            ],
-                            const SizedBox(width: 14),
-                            if (goalProgress != null)
-                              Flexible(
-                                child: Text(
-                                  '${widget.dayCumulativeTotal} / ${widget.counterGoal} · ${goalProgress.toStringAsFixed(goalProgress >= 10 ? 0 : 2)}%',
-                                  style: AppTheme.serif(
-                                    fontSize: 12,
-                                    color: isLifetimeComplete
-                                        ? TempleColors.tulsi
-                                        : TempleColors.vermillion,
-                                  ),
-                                  overflow: TextOverflow.ellipsis,
+                            if (widget.counterMalaSize > 0)
+                              Text(
+                                dayMalas,
+                                style: AppTheme.sans(
+                                  fontSize: 12,
+                                  color: TempleColors.ink2,
+                                  fontWeight: FontWeight.w400,
                                 ),
+                              ),
+                            if (goalProgress != null)
+                              Text(
+                                '${widget.dayCumulativeTotal} / ${widget.counterGoal} · ${goalProgress.toStringAsFixed(goalProgress >= 10 ? 0 : 2)}%',
+                                style: AppTheme.serif(
+                                  fontSize: 12,
+                                  color: isLifetimeComplete
+                                      ? TempleColors.tulsi
+                                      : TempleColors.vermillion,
+                                ),
+                                overflow: TextOverflow.ellipsis,
                               )
                             else
                               Text(
-                                _formatDuration(summary.totalDuration),
+                                durationText(widget.l, summary.totalDuration),
                                 style: AppTheme.serif(
                                   fontSize: 12,
                                   color: TempleColors.ink2,
@@ -274,13 +287,6 @@ class _HistoryDayGroupState extends ConsumerState<HistoryDayGroup> {
   String _dayNumber(String dayLabel) {
     final m = RegExp(r'\d+').firstMatch(dayLabel);
     return m?.group(0) ?? '';
-  }
-
-  String _formatDuration(int ms) {
-    final mins = ms ~/ 60000;
-    final hours = mins ~/ 60;
-    if (hours > 0) return '${hours}h ${mins % 60}m';
-    return '${mins}m';
   }
 }
 

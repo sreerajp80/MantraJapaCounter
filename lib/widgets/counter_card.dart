@@ -3,7 +3,7 @@ import 'package:mantra_japa_counter/theme/theme.dart';
 import 'package:mantra_japa_counter/l10n/app_localizations.dart';
 import 'package:mantra_japa_counter/models/counter.dart';
 import 'package:mantra_japa_counter/models/counter_status.dart';
-import 'package:mantra_japa_counter/core/utils/mala.dart';
+import 'package:mantra_japa_counter/core/utils/mala_text.dart';
 import 'package:mantra_japa_counter/widgets/temple_decorations.dart';
 
 /// Counter card on the list screen — Temple variation.
@@ -11,7 +11,7 @@ import 'package:mantra_japa_counter/widgets/temple_decorations.dart';
 /// Layout:
 ///   • soft lotus medallion as a top-right watermark in the card's [accent] tone
 ///   • lotus avatar circle + mantra name
-///   • large EB Garamond italic count + "chants · N mala" caption
+///   • large EB Garamond italic count + "chants · N malas" caption
 ///   • 27-segment prayer-bead daily-progress strip (mirrors a 108-bead mala
 ///     scaled down by 4×)
 ///   • optional lifetime line under the strip
@@ -38,7 +38,6 @@ class CounterCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final isDisabled = !counter.isActive;
     final accent = TempleColors.accentForId(counter.id);
-    final malas = malaForCount(totalCount, counter.malaSize);
     final dailyProgress = counter.hasDailyGoal
         ? (todayCount / counter.dailyGoal).clamp(0.0, double.infinity)
         : 0.0;
@@ -117,7 +116,7 @@ class CounterCard extends StatelessWidget {
                       isDisabled,
                     ),
                     const SizedBox(height: 14),
-                    _bigCount(l, accent, malas),
+                    _bigCount(l, accent),
                     const SizedBox(height: 14),
                     _progressStrip(
                       l: l,
@@ -269,7 +268,7 @@ class CounterCard extends StatelessWidget {
     );
   }
 
-  Widget _bigCount(AppLocalizations l, Color accent, int malas) {
+  Widget _bigCount(AppLocalizations l, Color accent) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.baseline,
       textBaseline: TextBaseline.alphabetic,
@@ -286,7 +285,9 @@ class CounterCard extends StatelessWidget {
         const SizedBox(width: 8),
         Flexible(
           child: Text(
-            counter.hasMala ? l.cardChantsMala(malas) : l.labelChants,
+            counter.hasMala
+                ? '${l.labelChants}$labelSeparator${malaDoneText(l, totalCount, counter.malaSize)}'
+                : l.labelChants,
             style: AppTheme.serif(fontSize: 13, fontWeight: FontWeight.w600),
           ),
         ),
@@ -309,16 +310,12 @@ class CounterCard extends StatelessWidget {
         ? TempleColors.tulsi
         : TempleColors.vermillion;
 
-    final todayMalas = malaForCount(todayCount, counter.malaSize);
     final todayCountLabel = counter.hasDailyGoal
         ? '${_format(todayCount)} / ${_format(counter.dailyGoal)}'
         : l.cardChants(_format(todayCount));
     final todayMalaLabel = counter.hasDailyGoal
-        ? l.cardMalaProgress(
-            todayMalas,
-            malaForCount(counter.dailyGoal, counter.malaSize),
-          )
-        : l.cardMala(todayMalas);
+        ? malaGoalText(l, todayCount, counter.dailyGoal, counter.malaSize)
+        : malaDoneText(l, todayCount, counter.malaSize);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -416,10 +413,7 @@ class CounterCard extends StatelessWidget {
             if (counter.hasMala) ...[
               const SizedBox(height: 2),
               Text(
-                l.cardMalaProgress(
-                  malaForCount(totalCount, counter.malaSize),
-                  malaForCount(counter.goal, counter.malaSize),
-                ),
+                malaGoalText(l, totalCount, counter.goal, counter.malaSize),
                 style: AppTheme.serif(
                   fontSize: 11,
                   color: TempleColors.ink2,

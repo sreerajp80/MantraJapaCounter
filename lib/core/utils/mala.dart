@@ -4,9 +4,9 @@ import 'package:mantra_japa_counter/core/constants/app_constants.dart';
 ///
 /// With a mala of 108: returns 0 for 0 chants, 1 for chants 1..108, 2 for
 /// 109..216. Returns 0 when [malaSize] is 0 (the counter has no mala count).
-/// Use this for any user-visible "X mala" label. Do NOT use it for the
-/// (malas, chants) split persisted to JapaSession — that must stay as floor
-/// division (see [malasOf] / [chantsOf]).
+/// Use this only for goal *targets* (a goal of 1,000 chants asks for 10
+/// malas). For malas the user has finished, use [malasOf] / [chantsOf] (and
+/// the labels in `mala_text.dart`), so 15 chants never reads as "1 mala".
 int malaForCount(int count, int malaSize) {
   if (count <= 0 || malaSize <= 0) return 0;
   return ((count - 1) ~/ malaSize) + 1;

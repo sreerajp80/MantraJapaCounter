@@ -72,7 +72,8 @@ class _CounterDetail extends StatelessWidget {
   Widget build(BuildContext context) {
     final total = stats?.totalCount ?? 0;
     final today = stats?.todayCount ?? 0;
-    final totalMalas = malaForCount(total, counter.malaSize);
+    // Finished malas; the goal target below rounds up.
+    final totalMalas = malasOf(total, counter.malaSize);
     final goalMalas = malaForCount(counter.goal, counter.malaSize);
 
     return ListView(

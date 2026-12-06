@@ -280,9 +280,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelChants => 'chants';
 
   @override
-  String get labelMala => 'mala';
-
-  @override
   String get clearAllHistoryTitle => 'Clear all history?';
 
   @override
@@ -336,8 +333,37 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String malaCount(int count) {
-    return '$count mala';
+  String malasDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count malas',
+      one: '1 mala',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String malaChantsIn(int count) {
+    return '';
+  }
+
+  @override
+  String malaGoalDone(int done, int target) {
+    return '$done/$target malas';
+  }
+
+  @override
+  String get unitChants => 'chants';
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
   }
 
   @override
@@ -443,12 +469,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Ganeshaya Namah, Hare Krishna, Durgayei Namah';
 
   @override
-  String get aboutMadeWithPrefix => 'Made with ';
-
-  @override
-  String get aboutMadeWithSuffix => ' from India';
-
-  @override
   String madeWithLove(String heart) {
     return 'Made with $heart from India';
   }
@@ -482,40 +502,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This file is too large to be a backup of this app.';
 
   @override
-  String get aboutAuthor => 'Author';
-
-  @override
-  String get aboutAuthorValue => 'Sreeraj P';
-
-  @override
-  String get aboutEmail => 'Email';
-
-  @override
-  String get aboutLicense => 'License';
-
-  @override
-  String get aboutLicenseValue => 'All libraries used are open source.';
-
-  @override
-  String get aboutAiUsed => 'AI used';
-
-  @override
-  String get aboutAiUsedValue => 'Google Gemini / Anthropic Claude';
-
-  @override
-  String get aboutIdeUsed => 'IDE used';
-
-  @override
-  String get aboutIdeUsedValue => 'VS Code / Antigravity IDE';
-
-  @override
   String get settingsTitle => 'Settings';
 
   @override
   String get practiceEyebrow => 'PRACTICE';
-
-  @override
-  String get sectionLanguage => 'Language';
 
   @override
   String get sectionLanguageSub => 'App display language';
@@ -644,9 +634,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get malaSoundTitle => 'Mala sound';
 
   @override
-  String get malaSoundSub => 'Sacred sound played when completing 108 beads';
-
-  @override
   String get soundTempleBell => 'Temple Bronze Bell';
 
   @override
@@ -713,18 +700,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get brightnessFull => 'full';
 
   @override
-  String get sectionPracticeGuide => 'Practice guide';
-
-  @override
-  String get sectionPracticeGuideSub => 'Gestures and rhythms of use';
-
-  @override
-  String get howItWorks => 'How it works';
-
-  @override
-  String get howItWorksSub => 'Counting, undo, and the menu — explained';
-
-  @override
   String get settingsGuidanceBody =>
       'The daily-goal sound plays when your goal is reached. The mala sound rings softly after every 108 chants — except when that count also completes the daily offering.';
 
@@ -769,39 +744,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpTitle => 'Help';
 
   @override
-  String get helpCountingTitle => 'Counting';
-
-  @override
-  String get helpCountingBody =>
-      'Tap anywhere on the bead circle to count one chant. Each 108 chants completes one mala — the ring fills as the beads pass.';
-
-  @override
-  String get helpUndoTitle => 'Undoing a tap';
-
-  @override
-  String get helpUndoBody =>
-      'Place two fingers on the bead circle and swipe — left or right — to undo your last chant. The session ends gracefully if the count returns to zero.';
-
-  @override
-  String get helpTimerTitle => 'Timer & status';
-
-  @override
-  String get helpTimerBody =>
-      'The pill at the top shows the time spent in this session. The green marker below the count tells you how many beads remain in the current mala, or that the daily offering is complete.';
-
-  @override
-  String get helpResetTitle => 'Resetting';
-
-  @override
-  String get helpResetBody =>
-      'Open the menu (the three dots, top right of the counting screen) for Reset session and Reset counter. Reset session discards the current sitting; Reset counter clears all history for that mantra.';
-
-  @override
-  String cardChantsMala(int malas) {
-    return 'chants · $malas mala';
-  }
-
-  @override
   String get cardComplete => '✓ complete';
 
   @override
@@ -818,16 +760,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String cardChants(String count) {
     return '$count chants';
-  }
-
-  @override
-  String cardMala(int count) {
-    return '$count mala';
-  }
-
-  @override
-  String cardMalaProgress(int current, int target) {
-    return '$current / $target mala';
   }
 
   @override
@@ -1831,9 +1763,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLanguageTitle => 'Language';
-
-  @override
-  String get settingsLanguageSub => 'App language, script, and numbering';
 
   @override
   String get settingsPermissionsTitle => 'Permissions';

@@ -12,6 +12,7 @@ import 'package:mantra_japa_counter/providers/app_providers.dart';
 import 'package:mantra_japa_counter/providers/settings_provider.dart';
 import 'package:mantra_japa_counter/core/constants/app_constants.dart';
 import 'package:mantra_japa_counter/core/utils/mala.dart';
+import 'package:mantra_japa_counter/core/utils/mala_text.dart';
 import 'package:mantra_japa_counter/services/dnd_service.dart';
 import 'package:mantra_japa_counter/widgets/temple_decorations.dart';
 import 'package:mantra_japa_counter/widgets/temple_mala_circle.dart';
@@ -327,7 +328,18 @@ class _CountingScreenState extends ConsumerState<CountingScreen>
               ),
             ),
           ),
-          _SessionDurationPill(counterId: widget.counterId, isDimmed: isDimmed),
+          // Flexible: the pill gets only the space left between the buttons
+          // and shrinks its text instead of overflowing (long Malayalam
+          // "paused" text on narrow phones).
+          Flexible(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: _SessionDurationPill(
+                counterId: widget.counterId,
+                isDimmed: isDimmed,
+              ),
+            ),
+          ),
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -565,7 +577,13 @@ class _CountingScreenState extends ConsumerState<CountingScreen>
   }) {
     final l = AppLocalizations.of(context);
     final hasMala = malaSize > 0;
-    String malas(int count) => '${malaForCount(count, malaSize)}';
+    // Finished malas only (["0 malas"]); a goal shows ["0/10 malas"]. Parts,
+    // so a long line (Sanskrit adds the unfinished mala) breaks only between them.
+    List<String>? malas(int count, int goal) => !hasMala
+        ? null
+        : goal > 0
+        ? [malaGoalText(l, count, goal, malaSize)]
+        : malaDoneParts(l, count, malaSize);
     return Padding(
       padding: const EdgeInsets.fromLTRB(18, 0, 18, 16),
       child: Column(
@@ -575,22 +593,16 @@ class _CountingScreenState extends ConsumerState<CountingScreen>
             chants: counterGoal > 0
                 ? '$lifetimeTotal/$counterGoal'
                 : '$lifetimeTotal',
-            malas: !hasMala
-                ? null
-                : counterGoal > 0
-                ? '${malas(lifetimeTotal)}/${malas(counterGoal)}'
-                : malas(lifetimeTotal),
+            chantsUnit: l.unitChants,
+            malas: malas(lifetimeTotal, counterGoal),
             isDimmed: isDimmed,
           ),
           const SizedBox(height: 6),
           _FooterStat(
             label: l.footerDaily,
             chants: dailyGoal > 0 ? '$todayTotal/$dailyGoal' : '$todayTotal',
-            malas: !hasMala
-                ? null
-                : dailyGoal > 0
-                ? '${malas(todayTotal)}/${malas(dailyGoal)}'
-                : malas(todayTotal),
+            chantsUnit: l.unitChants,
+            malas: malas(todayTotal, dailyGoal),
             highlighted: isDailyGoalReached,
             isDimmed: isDimmed,
           ),
@@ -598,7 +610,8 @@ class _CountingScreenState extends ConsumerState<CountingScreen>
           _FooterStat(
             label: l.footerSession,
             chants: '$sessionTotal',
-            malas: hasMala ? malas(sessionTotal) : null,
+            chantsUnit: l.unitChants,
+            malas: malas(sessionTotal, 0),
             isDimmed: isDimmed,
           ),
         ],
@@ -776,6 +789,7 @@ class _SessionDurationPillState extends ConsumerState<_SessionDurationPill>
     }
 
     final l = AppLocalizations.of(context);
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
     final timeStr = _formatTime(durationMs);
 
     final bgColor = widget.isDimmed
@@ -803,13 +817,22 @@ class _SessionDurationPillState extends ConsumerState<_SessionDurationPill>
           else
             TempleDiyaIcon(size: 14, color: textColor),
           const SizedBox(width: 6),
-          Text(
-            isPaused ? l.pausedWithTime(timeStr) : timeStr,
-            style: AppTheme.sans(
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
-              color: textColor,
-              letterSpacing: 1.5,
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                isPaused ? l.pausedWithTime(timeStr) : timeStr,
+                maxLines: 1,
+                softWrap: false,
+                style: AppTheme.sans(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  color: textColor,
+                  // Wide spacing suits English capitals ("PAUSED") but
+                  // pulls Malayalam and Sanskrit letters apart.
+                  letterSpacing: isEnglish ? 1.5 : 0,
+                ),
+              ),
             ),
           ),
         ],
@@ -822,14 +845,21 @@ class _FooterStat extends StatelessWidget {
   final String label;
   final String chants;
 
-  /// Null when the counter has no mala count; the malas column is hidden.
-  final String? malas;
+  /// Unit word after [chants], e.g. "chants".
+  final String chantsUnit;
+
+  /// Mala text parts (["0 malas"], or two in Sanskrit), joined by "·". When
+  /// they do not fit on one line, the line breaks at the "·" instead of the
+  /// text shrinking. Null when the counter has no mala count; the malas
+  /// column is hidden.
+  final List<String>? malas;
   final bool highlighted;
   final bool isDimmed;
 
   const _FooterStat({
     required this.label,
     required this.chants,
+    required this.chantsUnit,
     this.malas,
     this.highlighted = false,
     this.isDimmed = false,
@@ -886,36 +916,53 @@ class _FooterStat extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Expanded(
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: _row(
-                    chants,
-                    'c',
-                    fontSize: 18,
-                    valueColor: textColor,
-                    suffixColor: textColor,
+          // The chants side takes only the width it needs (at most 55%), so
+          // the longer mala text gets the rest instead of a fixed half.
+          LayoutBuilder(
+            builder: (context, constraints) => Row(
+              children: [
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: constraints.maxWidth * 0.55,
                   ),
-                ),
-              ),
-              if (malas != null)
-                Expanded(
-                  child: Align(
-                    alignment: Alignment.centerRight,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
                     child: _row(
-                      malas!,
-                      'm',
-                      fontSize: 14,
+                      chants,
+                      chantsUnit,
+                      fontSize: 18,
                       valueColor: textColor,
                       suffixColor: textColor,
                     ),
                   ),
                 ),
-            ],
+                if (malas != null) ...[
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Wrap(
+                      alignment: WrapAlignment.end,
+                      spacing: 4,
+                      runSpacing: 4,
+                      children: [
+                        for (final (i, part) in malas!.indexed)
+                          Text(
+                            // Later parts start with the "·" separator.
+                            i == 0 ? part : '${labelSeparator.trim()} $part',
+                            textAlign: TextAlign.end,
+                            style: AppTheme.serif(
+                              fontSize: 14,
+                              color: textColor,
+                              fontStyle: FontStyle.normal,
+                              height: 1,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
         ],
       ),

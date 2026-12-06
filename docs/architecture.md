@@ -80,9 +80,9 @@ lib/
 |   |-- history/      # History screen + its hero, day group, session row
 |   |-- settings/     # Settings screen + its tiles, brightness row, info cards, notification sound picker
 |   `-- help/         # Help home + one screen per help topic
-|-- services/         # Business logic: CountingService, ExportService, EncryptionService, OpticalSyncService, QrDecoderService, ScreenService, SoundService, NotificationService, SessionRecoveryService
+|-- services/         # Platform services: ExportService, EncryptionService, OpticalSyncService, QrDecoderService, ScreenService, SoundService, NotificationService, SessionRecoveryService
 |-- theme/            # Colors, text styles, ThemeData
-|-- widgets/          # Shared reusable widgets: CounterCard, ProgressBar, MalaDisplay, GoalProgressBar, etc.
+|-- widgets/          # Shared reusable widgets: CounterCard, CircularProgressWidget, TempleMalaCircle, etc.
 `-- main.dart
 ```
 
@@ -194,14 +194,14 @@ fully black.
 ## 9. Data Flow
 
 ```text
-Widget (tap) → CountingNotifier (provider) → CountingService → JapaCounterRepository → sqflite
-                                                      ↓
-                                       SharedPreferences (crash-recovery batch: every 5 taps or 5s)
+Widget (tap) → CountingNotifier (provider) → JapaCounterRepository → sqflite (batch: every 20 taps or 30s)
+                         ↓
+                  SettingsRepository → SharedPreferences (crash-recovery batch: every 5 taps or 5s)
 ```
 
 Additional flows:
 
-- `HistoryScreen` → `historyProvider` (StreamProvider) → `JapaCounterRepository.watchSessions()` → sqflite
+- `HistoryScreen` → `historySummariesProvider` (FutureProvider) → `JapaCounterRepository.getDailySummaries()` → sqflite
 - `SettingsScreen` → `settingsProvider` → `SettingsRepository` → SharedPreferences
 
 Intentional layer omissions:
@@ -426,7 +426,7 @@ Migration history:
 
 - Theme source of truth: `lib/theme/theme.dart`
 - Design tokens location: `lib/theme/theme.dart` (colors and text styles live in the same file)
-- Shared widget strategy: `lib/widgets/` — CounterCard, CircularProgressWidget, MalaCountDisplay, GoalProgressBar, SessionListTile
+- Shared widget strategy: `lib/widgets/` — CounterCard, CircularProgressWidget, TempleMalaCircle, CounterSelectionSheet, passphrase dialogs
 - Accessibility expectations:
   - Minimum touch target: 48 × 48 dp; the counting tap area covers the full screen, far exceeding this
   - Color contrast: WCAG AA minimum (4.5:1 normal text, 3:1 large text)
@@ -462,7 +462,7 @@ Migration history:
 
 | Test Type | Scope | Notes |
 |-----------|-------|-------|
-| Unit | `CountingService` (mala calc, increment logic, batching thresholds), `ExportService` (JSON serialization) | Pure Dart; no platform dependencies |
+| Unit | Mala maths (`core/utils/mala.dart`), `CountingNotifier` (increment logic, batching, recovery), `ExportService` (JSON serialization) | Pure Dart or in-memory sqflite; no platform dependencies |
 | Widget | `CounterListScreen`, `CountingScreen` — tap interaction, progress bar updates, session timer display | ProviderScope with overridden in-memory providers |
 | Integration | Full counting flow: create counter → tap 108 times → complete session → verify DB | sqflite in-memory |
 | Integration | Import/export round-trip: export JSON → purge all data → import → verify data intact | — |
@@ -474,7 +474,7 @@ Migration history:
 ```text
 test/
 |-- models/          # Unit tests: mala calculation, goal progress, DailySummary grouping
-|-- services/        # Unit tests: CountingService, ExportService, SessionRecoveryService
+|-- services/        # Unit tests: ExportService, SessionRecoveryService, NotificationService, ...
 |-- repositories/    # Integration tests with in-memory sqflite; migration tests
 |-- screens/         # Widget tests for all 6 screens
 |-- helpers/         # Fake repositories, mock notification plugin, test database factory

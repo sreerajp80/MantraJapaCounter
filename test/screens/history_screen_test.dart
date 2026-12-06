@@ -95,13 +95,13 @@ void main() {
     expect(find.text('216'), findsOneWidget); // lifetime total in the hero
     expect(find.text('CHANTS OFFERED · 2 DAYS'), findsOneWidget);
     expect(find.text('RECENT OFFERINGS'), findsOneWidget);
-    expect(find.text('Jan 06, 2025'), findsOneWidget);
-    expect(find.text('Jan 05, 2025'), findsOneWidget);
+    expect(find.text('Jan 6, 2025'), findsOneWidget);
+    expect(find.text('Jan 5, 2025'), findsOneWidget);
     expect(find.text('2 sessions'), findsOneWidget);
     expect(find.text('1 session'), findsOneWidget);
 
-    final newer = tester.getTopLeft(find.text('Jan 06, 2025')).dy;
-    final older = tester.getTopLeft(find.text('Jan 05, 2025')).dy;
+    final newer = tester.getTopLeft(find.text('Jan 6, 2025')).dy;
+    final older = tester.getTopLeft(find.text('Jan 5, 2025')).dy;
     expect(newer, lessThan(older));
   });
 
@@ -116,7 +116,7 @@ void main() {
 
     expect(find.text('06:30'), findsNothing);
 
-    await tester.tap(find.text('Jan 05, 2025'));
+    await tester.tap(find.text('Jan 5, 2025'));
     await tester.pumpAndSettle();
 
     expect(find.text('06:30'), findsOneWidget);
@@ -124,7 +124,7 @@ void main() {
     // Unfiltered history shows the counter name under each session.
     expect(find.text('Om Namah Shivaya'), findsNWidgets(2));
 
-    await tester.tap(find.text('Jan 05, 2025'));
+    await tester.tap(find.text('Jan 5, 2025'));
     await tester.pumpAndSettle();
 
     expect(find.text('06:30'), findsNothing);
@@ -139,7 +139,7 @@ void main() {
     );
     await pumpHistory(tester);
 
-    await tester.tap(find.text('Jan 06, 2025'));
+    await tester.tap(find.text('Jan 6, 2025'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Delete session'));
     await tester.pumpAndSettle();
@@ -150,8 +150,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(repo.sessions.map((s) => s.id), isNot(contains('s3')));
-    expect(find.text('Jan 06, 2025'), findsNothing);
-    expect(find.text('Jan 05, 2025'), findsOneWidget);
+    expect(find.text('Jan 6, 2025'), findsNothing);
+    expect(find.text('Jan 5, 2025'), findsOneWidget);
   });
 
   testWidgets('filtered view shows the counter hero and goal progress', (

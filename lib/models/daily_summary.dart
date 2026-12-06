@@ -4,7 +4,9 @@ import 'package:mantra_japa_counter/models/japa_session.dart';
 ///
 /// Computed at read time — not stored in the database.
 class DailySummary {
-  final String date; // Formatted: "Jan 23, 2025"
+  /// Language-free day key, such as `2025-01-23` (see `localDayKey`).
+  /// Not for display: the UI formats [day] in the user's language.
+  final String date;
   final int totalCount;
   final int totalDuration; // ms
   final List<JapaSession> sessions;

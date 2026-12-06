@@ -153,5 +153,33 @@ void main() {
       expect(allCounters.length, equals(1));
       expect(allCounters.first.name, equals('Gayatri Mantra New Name'));
     });
+
+    // This test database has foreign keys off, so it checks that the old
+    // sessions are deleted by the import code itself, not by a cascade.
+    test('importSelectedData replaces the sessions of a chosen counter and '
+        'keeps the sessions of other counters', () async {
+      await repo.insertCounter(counter1);
+      await repo.insertCounter(counter2);
+      await repo.insertSession(session1);
+      await repo.insertSession(session2);
+      // A session made on this phone only, not in the received copy.
+      await repo.insertSession(
+        session1.copyWith(id: 's1-local', count: 27, timestamp: 1010),
+      );
+
+      final received = ExportData(
+        exportDate: 5000,
+        counters: [counter1],
+        sessions: [session1.copyWith(count: 216, malas: 2)],
+      );
+      await repo.importSelectedData(received, ['c1']);
+
+      final c1Sessions = await repo.getSessionsByCounterId('c1');
+      expect(c1Sessions.map((s) => s.id), ['s1']);
+      expect(c1Sessions.single.count, 216);
+
+      final c2Sessions = await repo.getSessionsByCounterId('c2');
+      expect(c2Sessions.map((s) => s.id), ['s2']);
+    });
   });
 }

@@ -574,12 +574,6 @@ abstract class AppLocalizations {
   /// **'chants'**
   String get labelChants;
 
-  /// Unit label for singular mala
-  ///
-  /// In en, this message translates to:
-  /// **'mala'**
-  String get labelMala;
-
   /// Dialog title for clearing all history across counters
   ///
   /// In en, this message translates to:
@@ -646,11 +640,41 @@ abstract class AppLocalizations {
   /// **'{count} chants'**
   String chantsCount(String count);
 
-  /// Formatted number of malas with unit label
+  /// Number of fully finished malas, e.g. '0 malas' for 17 chants. Never counts a mala that is only started.
   ///
   /// In en, this message translates to:
-  /// **'{count} mala'**
-  String malaCount(int count);
+  /// **'{count, plural, =1{1 mala} other{{count} malas}}'**
+  String malasDone(int count);
+
+  /// Chants already counted in the mala that is not finished yet; shown after malasDone, separated by ' · '. An empty translation hides this part; English and Malayalam leave it empty, Sanskrit uses it.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String malaChantsIn(int count);
+
+  /// Finished malas against the malas a goal needs, e.g. '0/10 malas'
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{target} malas'**
+  String malaGoalDone(int done, int target);
+
+  /// Unit word after a chant number on the counting screen cards, e.g. '15 chants'
+  ///
+  /// In en, this message translates to:
+  /// **'chants'**
+  String get unitChants;
+
+  /// A time length in minutes, used for session and day lengths in History
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String durationMinutes(int minutes);
+
+  /// A time length in hours and minutes, used for session and day lengths in History
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String durationHoursMinutes(int hours, int minutes);
 
   /// Screen title for Counter Details
   ///
@@ -838,18 +862,6 @@ abstract class AppLocalizations {
   /// **'Ganeshaya Namah, Hare Krishna, Durgayei Namah'**
   String get aboutMantraQuote;
 
-  /// Prefix for Made with love footer in About screen
-  ///
-  /// In en, this message translates to:
-  /// **'Made with '**
-  String get aboutMadeWithPrefix;
-
-  /// Suffix for Made with love from India footer in About screen
-  ///
-  /// In en, this message translates to:
-  /// **' from India'**
-  String get aboutMadeWithSuffix;
-
   /// About-screen signature badge. {heart} is a red heart glyph.
   ///
   /// In en, this message translates to:
@@ -910,60 +922,6 @@ abstract class AppLocalizations {
   /// **'This file is too large to be a backup of this app.'**
   String get errorBackupTooLarge;
 
-  /// Label for author row on About screen
-  ///
-  /// In en, this message translates to:
-  /// **'Author'**
-  String get aboutAuthor;
-
-  /// Author name on About screen
-  ///
-  /// In en, this message translates to:
-  /// **'Sreeraj P'**
-  String get aboutAuthorValue;
-
-  /// Label for email row on About screen
-  ///
-  /// In en, this message translates to:
-  /// **'Email'**
-  String get aboutEmail;
-
-  /// Label for license row on About screen
-  ///
-  /// In en, this message translates to:
-  /// **'License'**
-  String get aboutLicense;
-
-  /// License description value on About screen
-  ///
-  /// In en, this message translates to:
-  /// **'All libraries used are open source.'**
-  String get aboutLicenseValue;
-
-  /// Label for AI used row on About screen
-  ///
-  /// In en, this message translates to:
-  /// **'AI used'**
-  String get aboutAiUsed;
-
-  /// AI models used on About screen
-  ///
-  /// In en, this message translates to:
-  /// **'Google Gemini / Anthropic Claude'**
-  String get aboutAiUsedValue;
-
-  /// Label for IDE used row on About screen
-  ///
-  /// In en, this message translates to:
-  /// **'IDE used'**
-  String get aboutIdeUsed;
-
-  /// IDE tools used on About screen
-  ///
-  /// In en, this message translates to:
-  /// **'VS Code / Antigravity IDE'**
-  String get aboutIdeUsedValue;
-
   /// Screen title for Settings screen
   ///
   /// In en, this message translates to:
@@ -975,12 +933,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PRACTICE'**
   String get practiceEyebrow;
-
-  /// Settings section title for language options
-  ///
-  /// In en, this message translates to:
-  /// **'Language'**
-  String get sectionLanguage;
 
   /// Subtitle for language settings section
   ///
@@ -1222,12 +1174,6 @@ abstract class AppLocalizations {
   /// **'Mala sound'**
   String get malaSoundTitle;
 
-  /// Subtitle describing mala completion soundscape setting
-  ///
-  /// In en, this message translates to:
-  /// **'Sacred sound played when completing 108 beads'**
-  String get malaSoundSub;
-
   /// Name of Temple Bronze Bell (Ghanta) soundscape
   ///
   /// In en, this message translates to:
@@ -1354,30 +1300,6 @@ abstract class AppLocalizations {
   /// **'full'**
   String get brightnessFull;
 
-  /// Settings section title for practice guide & help
-  ///
-  /// In en, this message translates to:
-  /// **'Practice guide'**
-  String get sectionPracticeGuide;
-
-  /// Subtitle for practice guide settings section
-  ///
-  /// In en, this message translates to:
-  /// **'Gestures and rhythms of use'**
-  String get sectionPracticeGuideSub;
-
-  /// Settings item to view guide on how counting works
-  ///
-  /// In en, this message translates to:
-  /// **'How it works'**
-  String get howItWorks;
-
-  /// Subtitle for How it works help guide
-  ///
-  /// In en, this message translates to:
-  /// **'Counting, undo, and the menu — explained'**
-  String get howItWorksSub;
-
   /// Informational guidance paragraph in sound settings
   ///
   /// In en, this message translates to:
@@ -1456,60 +1378,6 @@ abstract class AppLocalizations {
   /// **'Help'**
   String get helpTitle;
 
-  /// Section header for counting gestures in Help screen
-  ///
-  /// In en, this message translates to:
-  /// **'Counting'**
-  String get helpCountingTitle;
-
-  /// Instructions for counting chants in Help screen
-  ///
-  /// In en, this message translates to:
-  /// **'Tap anywhere on the bead circle to count one chant. Each 108 chants completes one mala — the ring fills as the beads pass.'**
-  String get helpCountingBody;
-
-  /// Section header for undo gesture in Help screen
-  ///
-  /// In en, this message translates to:
-  /// **'Undoing a tap'**
-  String get helpUndoTitle;
-
-  /// Instructions for undo gesture in Help screen
-  ///
-  /// In en, this message translates to:
-  /// **'Place two fingers on the bead circle and swipe — left or right — to undo your last chant. The session ends gracefully if the count returns to zero.'**
-  String get helpUndoBody;
-
-  /// Section header for session timer in Help screen
-  ///
-  /// In en, this message translates to:
-  /// **'Timer & status'**
-  String get helpTimerTitle;
-
-  /// Instructions for timer and status indicators in Help screen
-  ///
-  /// In en, this message translates to:
-  /// **'The pill at the top shows the time spent in this session. The green marker below the count tells you how many beads remain in the current mala, or that the daily offering is complete.'**
-  String get helpTimerBody;
-
-  /// Section header for reset options in Help screen
-  ///
-  /// In en, this message translates to:
-  /// **'Resetting'**
-  String get helpResetTitle;
-
-  /// Instructions for resetting sessions and counters in Help screen
-  ///
-  /// In en, this message translates to:
-  /// **'Open the menu (the three dots, top right of the counting screen) for Reset session and Reset counter. Reset session discards the current sitting; Reset counter clears all history for that mantra.'**
-  String get helpResetBody;
-
-  /// Compact card metric format showing chants and malas
-  ///
-  /// In en, this message translates to:
-  /// **'chants · {malas} mala'**
-  String cardChantsMala(int malas);
-
   /// Card badge indicating daily goal is complete
   ///
   /// In en, this message translates to:
@@ -1539,18 +1407,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} chants'**
   String cardChants(String count);
-
-  /// Mala count with label on counter card
-  ///
-  /// In en, this message translates to:
-  /// **'{count} mala'**
-  String cardMala(int count);
-
-  /// Mala progress format showing current vs target malas
-  ///
-  /// In en, this message translates to:
-  /// **'{current} / {target} mala'**
-  String cardMalaProgress(int current, int target);
 
   /// Lifetime percentage progress on counter card
   ///
@@ -3315,12 +3171,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get settingsLanguageTitle;
-
-  /// Subtitle of language settings card
-  ///
-  /// In en, this message translates to:
-  /// **'App language, script, and numbering'**
-  String get settingsLanguageSub;
 
   /// Title of permissions card in settings
   ///

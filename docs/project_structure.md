@@ -49,7 +49,7 @@ MantraJapaCounter/
 │   │   ├── locale/                    ← Locale policy (en / ml / sa)
 │   │   ├── logging/                   ← AppLogger (the only logger)
 │   │   ├── routing/                   ← go_router route definitions
-│   │   └── utils/                     ← Mala maths & generated build metadata
+│   │   └── utils/                     ← Mala maths, day helpers & generated build metadata
 │   ├── l10n/                          ← Localization arb files & generated code
 │   ├── models/                        ← Pure Dart domain models
 │   ├── providers/                     ← Riverpod state management providers

@@ -369,10 +369,6 @@
   "@labelChants": {
     "description": "Unit label for chants"
   },
-  "labelMala": "mala",
-  "@labelMala": {
-    "description": "Unit label for singular mala"
-  },
   "clearAllHistoryTitle": "Clear all history?",
   "@clearAllHistoryTitle": {
     "description": "Dialog title for clearing all history across counters"
@@ -437,11 +433,57 @@
       }
     }
   },
-  "malaCount": "{count} mala",
-  "@malaCount": {
-    "description": "Formatted number of malas with unit label",
+  "malasDone": "{count, plural, =1{1 mala} other{{count} malas}}",
+  "@malasDone": {
+    "description": "Number of fully finished malas, e.g. '0 malas' for 17 chants. Never counts a mala that is only started.",
     "placeholders": {
       "count": {
+        "type": "int"
+      }
+    }
+  },
+  "malaChantsIn": "",
+  "@malaChantsIn": {
+    "description": "Chants already counted in the mala that is not finished yet; shown after malasDone, separated by ' · '. An empty translation hides this part; English and Malayalam leave it empty, Sanskrit uses it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "malaGoalDone": "{done}/{target} malas",
+  "@malaGoalDone": {
+    "description": "Finished malas against the malas a goal needs, e.g. '0/10 malas'",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "unitChants": "chants",
+  "@unitChants": {
+    "description": "Unit word after a chant number on the counting screen cards, e.g. '15 chants'"
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "description": "A time length in minutes, used for session and day lengths in History",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes} min",
+  "@durationHoursMinutes": {
+    "description": "A time length in hours and minutes, used for session and day lengths in History",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
         "type": "int"
       }
     }
@@ -580,14 +622,6 @@
   "@aboutMantraQuote": {
     "description": "Devotional mantra quote shown on About screen"
   },
-  "aboutMadeWithPrefix": "Made with ",
-  "@aboutMadeWithPrefix": {
-    "description": "Prefix for Made with love footer in About screen"
-  },
-  "aboutMadeWithSuffix": " from India",
-  "@aboutMadeWithSuffix": {
-    "description": "Suffix for Made with love from India footer in About screen"
-  },
   "madeWithLove": "Made with {heart} from India",
   "@madeWithLove": {
     "description": "About-screen signature badge. {heart} is a red heart glyph.",
@@ -633,42 +667,6 @@
   "@errorBackupTooLarge": {
     "description": "Error shown when the file picked for import is larger than any real backup"
   },
-  "aboutAuthor": "Author",
-  "@aboutAuthor": {
-    "description": "Label for author row on About screen"
-  },
-  "aboutAuthorValue": "Sreeraj P",
-  "@aboutAuthorValue": {
-    "description": "Author name on About screen"
-  },
-  "aboutEmail": "Email",
-  "@aboutEmail": {
-    "description": "Label for email row on About screen"
-  },
-  "aboutLicense": "License",
-  "@aboutLicense": {
-    "description": "Label for license row on About screen"
-  },
-  "aboutLicenseValue": "All libraries used are open source.",
-  "@aboutLicenseValue": {
-    "description": "License description value on About screen"
-  },
-  "aboutAiUsed": "AI used",
-  "@aboutAiUsed": {
-    "description": "Label for AI used row on About screen"
-  },
-  "aboutAiUsedValue": "Google Gemini / Anthropic Claude",
-  "@aboutAiUsedValue": {
-    "description": "AI models used on About screen"
-  },
-  "aboutIdeUsed": "IDE used",
-  "@aboutIdeUsed": {
-    "description": "Label for IDE used row on About screen"
-  },
-  "aboutIdeUsedValue": "VS Code / Antigravity IDE",
-  "@aboutIdeUsedValue": {
-    "description": "IDE tools used on About screen"
-  },
   "settingsTitle": "Settings",
   "@settingsTitle": {
     "description": "Screen title for Settings screen"
@@ -676,10 +674,6 @@
   "practiceEyebrow": "PRACTICE",
   "@practiceEyebrow": {
     "description": "Eyebrow header on settings screen"
-  },
-  "sectionLanguage": "Language",
-  "@sectionLanguage": {
-    "description": "Settings section title for language options"
   },
   "sectionLanguageSub": "App display language",
   "@sectionLanguageSub": {
@@ -841,10 +835,6 @@
   "@malaSoundTitle": {
     "description": "Setting label for mala completion soundscape"
   },
-  "malaSoundSub": "Sacred sound played when completing 108 beads",
-  "@malaSoundSub": {
-    "description": "Subtitle describing mala completion soundscape setting"
-  },
   "soundTempleBell": "Temple Bronze Bell",
   "@soundTempleBell": {
     "description": "Name of Temple Bronze Bell (Ghanta) soundscape"
@@ -929,22 +919,6 @@
   "@brightnessFull": {
     "description": "Label for maximum brightness level"
   },
-  "sectionPracticeGuide": "Practice guide",
-  "@sectionPracticeGuide": {
-    "description": "Settings section title for practice guide & help"
-  },
-  "sectionPracticeGuideSub": "Gestures and rhythms of use",
-  "@sectionPracticeGuideSub": {
-    "description": "Subtitle for practice guide settings section"
-  },
-  "howItWorks": "How it works",
-  "@howItWorks": {
-    "description": "Settings item to view guide on how counting works"
-  },
-  "howItWorksSub": "Counting, undo, and the menu — explained",
-  "@howItWorksSub": {
-    "description": "Subtitle for How it works help guide"
-  },
   "settingsGuidanceBody": "The daily-goal sound plays when your goal is reached. The mala sound rings softly after every 108 chants — except when that count also completes the daily offering.",
   "@settingsGuidanceBody": {
     "description": "Informational guidance paragraph in sound settings"
@@ -1002,47 +976,6 @@
   "@helpTitle": {
     "description": "Screen title for Help guide"
   },
-  "helpCountingTitle": "Counting",
-  "@helpCountingTitle": {
-    "description": "Section header for counting gestures in Help screen"
-  },
-  "helpCountingBody": "Tap anywhere on the bead circle to count one chant. Each 108 chants completes one mala — the ring fills as the beads pass.",
-  "@helpCountingBody": {
-    "description": "Instructions for counting chants in Help screen"
-  },
-  "helpUndoTitle": "Undoing a tap",
-  "@helpUndoTitle": {
-    "description": "Section header for undo gesture in Help screen"
-  },
-  "helpUndoBody": "Place two fingers on the bead circle and swipe — left or right — to undo your last chant. The session ends gracefully if the count returns to zero.",
-  "@helpUndoBody": {
-    "description": "Instructions for undo gesture in Help screen"
-  },
-  "helpTimerTitle": "Timer & status",
-  "@helpTimerTitle": {
-    "description": "Section header for session timer in Help screen"
-  },
-  "helpTimerBody": "The pill at the top shows the time spent in this session. The green marker below the count tells you how many beads remain in the current mala, or that the daily offering is complete.",
-  "@helpTimerBody": {
-    "description": "Instructions for timer and status indicators in Help screen"
-  },
-  "helpResetTitle": "Resetting",
-  "@helpResetTitle": {
-    "description": "Section header for reset options in Help screen"
-  },
-  "helpResetBody": "Open the menu (the three dots, top right of the counting screen) for Reset session and Reset counter. Reset session discards the current sitting; Reset counter clears all history for that mantra.",
-  "@helpResetBody": {
-    "description": "Instructions for resetting sessions and counters in Help screen"
-  },
-  "cardChantsMala": "chants · {malas} mala",
-  "@cardChantsMala": {
-    "description": "Compact card metric format showing chants and malas",
-    "placeholders": {
-      "malas": {
-        "type": "int"
-      }
-    }
-  },
   "cardComplete": "✓ complete",
   "@cardComplete": {
     "description": "Card badge indicating daily goal is complete"
@@ -1070,27 +1003,6 @@
     "placeholders": {
       "count": {
         "type": "String"
-      }
-    }
-  },
-  "cardMala": "{count} mala",
-  "@cardMala": {
-    "description": "Mala count with label on counter card",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "cardMalaProgress": "{current} / {target} mala",
-  "@cardMalaProgress": {
-    "description": "Mala progress format showing current vs target malas",
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
       }
     }
   },
@@ -2322,10 +2234,6 @@
   "settingsLanguageTitle": "Language",
   "@settingsLanguageTitle": {
     "description": "Title of language settings card"
-  },
-  "settingsLanguageSub": "App language, script, and numbering",
-  "@settingsLanguageSub": {
-    "description": "Subtitle of language settings card"
   },
   "settingsPermissionsTitle": "Permissions",
   "@settingsPermissionsTitle": {

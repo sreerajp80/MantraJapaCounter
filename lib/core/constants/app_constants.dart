@@ -48,16 +48,13 @@ class AppConstants {
   static const int dbBatchTapCount = 20;
   static const int dbBatchIntervalSeconds = 30;
 
-  // Display timer update interval
-  static const int displayTimerIntervalSeconds = 2;
-
   // Notification channel IDs
   static const String dailyGoalChannelId = 'daily_goal_channel';
   static const String dailyGoalChannelName = 'Daily Goal';
   static const String lifetimeGoalChannelId = 'lifetime_goal_channel';
   static const String lifetimeGoalChannelName = 'Lifetime Goal';
+  // Old mala channel, kept only so init() can delete it from older installs.
   static const String malaChannelId = 'mala_channel';
-  static const String malaChannelName = 'Mala Completion';
   static const String dailyReminderChannelId = 'daily_reminder';
   static const String dailyReminderChannelName = 'Daily Reminder';
 

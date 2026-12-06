@@ -61,6 +61,43 @@ void main() {
       expect(malasOf(13, 0), 0);
       expect(chantsOf(13, 0), 13);
     });
+
+    test('mala of 27', () {
+      expect(malasOf(60, 27), 2);
+      expect(chantsOf(60, 27), 6);
+    });
+  });
+
+  group('malasOf / chantsOf with the default mala of 108', () {
+    test('0 counts = 0 malas, 0 chants', () {
+      expect(malasOf(0, 108), 0);
+      expect(chantsOf(0, 108), 0);
+    });
+
+    test('107 counts = 0 malas, 107 chants', () {
+      expect(malasOf(107, 108), 0);
+      expect(chantsOf(107, 108), 107);
+    });
+
+    test('108 counts = 1 mala, 0 chants', () {
+      expect(malasOf(108, 108), 1);
+      expect(chantsOf(108, 108), 0);
+    });
+
+    test('216 counts = 2 malas, 0 chants', () {
+      expect(malasOf(216, 108), 2);
+      expect(chantsOf(216, 108), 0);
+    });
+
+    test('217 counts = 2 malas, 1 chant', () {
+      expect(malasOf(217, 108), 2);
+      expect(chantsOf(217, 108), 1);
+    });
+
+    test('large counts use integer division', () {
+      expect(malasOf(1080, 108), 10);
+      expect(malasOf(100000, 108), 100000 ~/ 108);
+    });
   });
 
   group('malaRingFill', () {

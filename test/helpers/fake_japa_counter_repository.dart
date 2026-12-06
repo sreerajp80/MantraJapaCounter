@@ -1,3 +1,4 @@
+import 'package:mantra_japa_counter/core/utils/day.dart';
 import 'package:mantra_japa_counter/models/counter.dart';
 import 'package:mantra_japa_counter/models/daily_summary.dart';
 import 'package:mantra_japa_counter/models/export_data.dart';
@@ -112,10 +113,7 @@ class FakeJapaCounterRepository implements JapaCounterRepository {
           ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
     final byDate = <String, List<JapaSession>>{};
     for (final s in filtered) {
-      final date = _formatDate(
-        DateTime.fromMillisecondsSinceEpoch(s.timestamp),
-      );
-      byDate.putIfAbsent(date, () => []).add(s);
+      byDate.putIfAbsent(localDayKey(s.timestamp), () => []).add(s);
     }
     return [
       for (final entry in byDate.entries)
@@ -132,23 +130,4 @@ class FakeJapaCounterRepository implements JapaCounterRepository {
   dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError(
     'FakeJapaCounterRepository does not implement ${invocation.memberName}',
   );
-
-  static String _formatDate(DateTime dt) {
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    final day = dt.day.toString().padLeft(2, '0');
-    return '${months[dt.month - 1]} $day, ${dt.year}';
-  }
 }

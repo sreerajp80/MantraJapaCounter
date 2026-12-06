@@ -43,8 +43,9 @@ final counterStatsProvider = FutureProvider.autoDispose
       return CounterStats(
         totalCount: total,
         todayCount: today,
-        totalMalas: malaForCount(total, malaSize),
-        todayMalas: malaForCount(today, malaSize),
+        // Finished malas only, so 15 chants is 0 malas, not 1.
+        totalMalas: malasOf(total, malaSize),
+        todayMalas: malasOf(today, malaSize),
         averageDaily: 0, // computed separately for the about screen
       );
     });
@@ -86,8 +87,9 @@ final todayAggregateProvider = FutureProvider.autoDispose<TodayAggregate>((
     final today = await repo.getTodayCountForCounter(c.id);
     if (today > 0) usedToday++;
     totalChants += today;
-    // Counters can have different mala counts, so add each one's own malas.
-    totalMalas += malaForCount(today, c.malaSize);
+    // Counters can have different mala counts, so add each one's own
+    // finished malas.
+    totalMalas += malasOf(today, c.malaSize);
   }
   return TodayAggregate(
     chants: totalChants,

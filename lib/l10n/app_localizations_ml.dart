@@ -283,9 +283,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get labelChants => 'ജപങ്ങൾ';
 
   @override
-  String get labelMala => 'മാല';
-
-  @override
   String get clearAllHistoryTitle => 'എല്ലാ ചരിത്രവും മായ്ക്കണോ?';
 
   @override
@@ -339,8 +336,31 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String malaCount(int count) {
+  String malasDone(int count) {
     return '$count മാല';
+  }
+
+  @override
+  String malaChantsIn(int count) {
+    return '';
+  }
+
+  @override
+  String malaGoalDone(int done, int target) {
+    return '$done/$target മാല';
+  }
+
+  @override
+  String get unitChants => 'ജപം';
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes മിനിറ്റ്';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours മ. $minutes മിനിറ്റ്';
   }
 
   @override
@@ -445,12 +465,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get aboutMantraQuote => 'ഗണേശായ നമഃ · ഹരേ കൃഷ്ണ · ദുർഗായൈ നമഃ';
 
   @override
-  String get aboutMadeWithPrefix => 'സ്നേഹത്തോടെ ';
-
-  @override
-  String get aboutMadeWithSuffix => ' ഇന്ത്യയിൽ നിന്ന്';
-
-  @override
   String madeWithLove(String heart) {
     return 'സ്നേഹത്തോടെ $heart ഇന്ത്യയിൽ നിന്ന്';
   }
@@ -484,41 +498,10 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഈ ഫയൽ വളരെ വലുതാണ്; ഇത് ഈ ആപ്പിന്റെ ബാക്കപ്പ് അല്ല.';
 
   @override
-  String get aboutAuthor => 'രചയിതാവ്';
-
-  @override
-  String get aboutAuthorValue => 'ശ്രീരാജ് പി';
-
-  @override
-  String get aboutEmail => 'ഇമെയിൽ';
-
-  @override
-  String get aboutLicense => 'ലൈസൻസ്';
-
-  @override
-  String get aboutLicenseValue =>
-      'ഉപയോഗിച്ചിരിക്കുന്ന എല്ലാ ലൈബ്രറികളും ഓപ്പൺ സോഴ്സ് ആണ്.';
-
-  @override
-  String get aboutAiUsed => 'ഉപയോഗിച്ച AI';
-
-  @override
-  String get aboutAiUsedValue => 'ഗൂഗിൾ ജെമിനി / ആന്ത്രോപിക് ക്ലോഡ്';
-
-  @override
-  String get aboutIdeUsed => 'ഉപയോഗിച്ച IDE';
-
-  @override
-  String get aboutIdeUsedValue => 'വിഎസ് കോഡ് / ആന്റിഗ്രാവിറ്റി ഐഡിഇ';
-
-  @override
   String get settingsTitle => 'ക്രമീകരണങ്ങൾ';
 
   @override
   String get practiceEyebrow => 'അഭ്യാസം';
-
-  @override
-  String get sectionLanguage => 'ഭാഷ';
 
   @override
   String get sectionLanguageSub => 'ആപ്പിന്റെ പ്രദർശന ഭാഷ';
@@ -648,10 +631,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get malaSoundTitle => 'മാല നാദം';
 
   @override
-  String get malaSoundSub =>
-      '108 മണികൾ പൂർത്തിയാകുമ്പോൾ കേൾക്കേണ്ട പവിത്ര നാദം';
-
-  @override
   String get soundTempleBell => 'ക്ഷേത്ര വെങ്കല മണി';
 
   @override
@@ -719,18 +698,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get brightnessFull => 'പൂർണ്ണം';
 
   @override
-  String get sectionPracticeGuide => 'അഭ്യാസ ഗൈഡ്';
-
-  @override
-  String get sectionPracticeGuideSub => 'ഉപയോഗത്തിന്റെ ആംഗ്യങ്ങളും താളങ്ങളും';
-
-  @override
-  String get howItWorks => 'ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു';
-
-  @override
-  String get howItWorksSub => 'എണ്ണൽ, പഴയപടിയാക്കൽ, മെനു — വിശദീകരിച്ചു';
-
-  @override
   String get settingsGuidanceBody =>
       'നിങ്ങളുടെ ലക്ഷ്യം എത്തുമ്പോൾ ദൈനംദിന-ലക്ഷ്യ ശബ്ദം പ്ലേ ചെയ്യുന്നു. ഓരോ 108 ജപങ്ങൾക്കും ശേഷം മാല ശബ്ദം മൃദുവായി മുഴങ്ങുന്നു — ആ എണ്ണം ദൈനംദിന സമർപ്പണവും പൂർത്തിയാക്കുമ്പോൾ ഒഴികെ.';
 
@@ -776,39 +743,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get helpTitle => 'സഹായം';
 
   @override
-  String get helpCountingTitle => 'എണ്ണൽ';
-
-  @override
-  String get helpCountingBody =>
-      'ഒരു ജപം എണ്ണാൻ മണി വൃത്തത്തിൽ എവിടെയും അമർത്തുക. ഓരോ 108 ജപങ്ങളും ഒരു മാല പൂർത്തിയാക്കുന്നു — മണികൾ കടന്നുപോകുമ്പോൾ വളയം നിറയുന്നു.';
-
-  @override
-  String get helpUndoTitle => 'ഒരു തട്ടൽ പഴയപടിയാക്കൽ';
-
-  @override
-  String get helpUndoBody =>
-      'നിങ്ങളുടെ അവസാന ജപം പഴയപടിയാക്കാൻ മണി വൃത്തത്തിൽ രണ്ട് വിരലുകൾ വെച്ച് — ഇടത്തോട്ടോ വലത്തോട്ടോ — സ്വൈപ്പ് ചെയ്യുക. എണ്ണം പൂജ്യത്തിലേക്ക് മടങ്ങിയാൽ സെഷൻ ഭംഗിയായി അവസാനിക്കുന്നു.';
-
-  @override
-  String get helpTimerTitle => 'ടൈമറും നിലയും';
-
-  @override
-  String get helpTimerBody =>
-      'മുകളിലെ പിൽ ഈ സെഷനിൽ ചെലവഴിച്ച സമയം കാണിക്കുന്നു. എണ്ണത്തിന് താഴെയുള്ള പച്ച അടയാളം നിലവിലെ മാലയിൽ എത്ര മണികൾ ബാക്കിയുണ്ടെന്നോ ദൈനംദിന സമർപ്പണം പൂർത്തിയായെന്നോ പറയുന്നു.';
-
-  @override
-  String get helpResetTitle => 'പുനഃസജ്ജമാക്കൽ';
-
-  @override
-  String get helpResetBody =>
-      'സെഷൻ പുനഃസജ്ജമാക്കാനും കൗണ്ടർ പുനഃസജ്ജമാക്കാനും മെനു (എണ്ണൽ സ്ക്രീനിന്റെ മുകളിൽ വലത്തുള്ള മൂന്ന് കുത്തുകൾ) തുറക്കുക. സെഷൻ പുനഃസജ്ജമാക്കൽ നിലവിലെ ഇരിപ്പ് ഉപേക്ഷിക്കുന്നു; കൗണ്ടർ പുനഃസജ്ജമാക്കൽ ആ മന്ത്രത്തിന്റെ എല്ലാ ചരിത്രവും മായ്ക്കുന്നു.';
-
-  @override
-  String cardChantsMala(int malas) {
-    return 'ജപങ്ങൾ · $malas മാല';
-  }
-
-  @override
   String get cardComplete => '✓ പൂർത്തിയായി';
 
   @override
@@ -825,16 +759,6 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String cardChants(String count) {
     return '$count ജപങ്ങൾ';
-  }
-
-  @override
-  String cardMala(int count) {
-    return '$count മാല';
-  }
-
-  @override
-  String cardMalaProgress(int current, int target) {
-    return '$current / $target മാല';
   }
 
   @override
@@ -1838,9 +1762,6 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get settingsLanguageTitle => 'ഭാഷ';
-
-  @override
-  String get settingsLanguageSub => 'ആപ്ലിക്കേഷൻ ഭാഷയും ലിപിയും സംഖ്യാരീതിയും';
 
   @override
   String get settingsPermissionsTitle => 'അനുമതികൾ';

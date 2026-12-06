@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mantra_japa_counter/theme/theme.dart';
+import 'package:mantra_japa_counter/core/utils/mala_text.dart';
 import 'package:mantra_japa_counter/l10n/app_localizations.dart';
 import 'package:mantra_japa_counter/models/japa_session.dart';
 
@@ -56,6 +57,7 @@ class HistorySessionRow extends StatelessWidget {
                           color: TempleColors.ink2,
                           fontWeight: FontWeight.w400,
                         ),
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -97,12 +99,13 @@ class HistorySessionRow extends StatelessWidget {
   String _detailLine() {
     final parts = <String>[l.chantsCount(session.count.toString())];
     if (session.malas > 0) {
-      parts.add(l.malaCount(session.malas));
+      // Stored split: finished malas and the chants past them.
+      parts.add(malaSplitText(l, session.malas, session.chants));
     }
     if (session.duration > 0) {
-      parts.add(_formatDuration(session.duration));
+      parts.add(durationText(l, session.duration));
     }
-    return parts.join(' · ');
+    return parts.join(labelSeparator);
   }
 
   String _formatTime(int ms) {
@@ -110,14 +113,5 @@ class HistorySessionRow extends StatelessWidget {
     final h = dt.hour.toString().padLeft(2, '0');
     final m = dt.minute.toString().padLeft(2, '0');
     return '$h:$m';
-  }
-
-  String _formatDuration(int ms) {
-    final mins = ms ~/ 60000;
-    final hours = mins ~/ 60;
-    if (hours > 0) return '${hours}h ${mins % 60}m';
-    if (mins > 0) return '${mins}m';
-    final secs = ms ~/ 1000;
-    return '${secs}s';
   }
 }

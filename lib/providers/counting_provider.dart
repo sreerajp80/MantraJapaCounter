@@ -530,10 +530,12 @@ class CountingNotifier extends StateNotifier<CountingState> {
         earlierDayMalaFinished: false,
       );
     } else {
-      _tapsSinceLastDbFlush++;
-      _tapsSinceLastPrefsFlush++;
-      _scheduleDbWrite(updated);
-      _schedulePrefsWrite(updated);
+      // Save an undo at once, to both places. Crash recovery keeps the
+      // higher of the two counts (so a batched tap is never lost), so a
+      // lower count must never sit only in memory or only in prefs.
+      _dbDebounce?.cancel();
+      await _updateSessionRow(updated);
+      await _writePrefsImmediately(updated);
     }
 
     _invalidateStatsAndHistory();
@@ -901,7 +903,8 @@ class CountingNotifier extends StateNotifier<CountingState> {
     if (_tapsSinceLastPrefsFlush > 0) {
       await _writePrefsImmediately(session);
     }
-    if (session.tapCount > _lastDbWrittenCount) {
+    // `!=`, not `>`: after an undo the count is lower than the DB row.
+    if (session.tapCount != _lastDbWrittenCount && session.rowCount > 0) {
       await _updateSessionRow(session);
     }
     _invalidateStatsAndHistory();

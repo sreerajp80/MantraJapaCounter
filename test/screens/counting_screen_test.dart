@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:mantra_japa_counter/core/locale/locale_config.dart';
 import 'package:mantra_japa_counter/l10n/app_localizations.dart';
+import 'package:mantra_japa_counter/models/active_session.dart';
 import 'package:mantra_japa_counter/models/counter.dart';
 import 'package:mantra_japa_counter/providers/app_providers.dart';
 import 'package:mantra_japa_counter/providers/counting_provider.dart';
@@ -47,8 +48,12 @@ void main() {
 
   /// Opens the counting screen on top of a plain "list" page, so leaving the
   /// screen has somewhere to go back to.
-  Future<void> pumpCounting(WidgetTester tester) async {
-    tester.view.physicalSize = const Size(1080, 2400);
+  Future<void> pumpCounting(
+    WidgetTester tester, {
+    Locale? locale,
+    Size size = const Size(1080, 2400),
+  }) async {
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -84,6 +89,7 @@ void main() {
         container: container,
         child: MaterialApp.router(
           routerConfig: router,
+          locale: locale,
           localizationsDelegates: LocaleConfig.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
         ),
@@ -118,6 +124,53 @@ void main() {
     expect(sessionCount(), 0);
 
     await unmount(tester);
+  });
+
+  group('narrow phone in Malayalam', () {
+    const narrow = Size(360, 800);
+    const ml = Locale('ml');
+
+    testWidgets('the paused pill fits in the top bar', (tester) async {
+      // A saved paused session, as after leaving in the middle of a mala.
+      await settings.saveActiveSession(
+        const ActiveSession(
+          sessionId: 's1',
+          counterId: 'c1',
+          counterName: 'Om Namah Shivaya',
+          startTime: 1000,
+          tapCount: 15,
+          incrementStep: 1,
+          lastResumeTimeMs: 1000,
+          isPaused: true,
+        ),
+      );
+
+      await pumpCounting(tester, locale: ml, size: narrow);
+
+      final l = lookupAppLocalizations(ml);
+      expect(find.textContaining(l.pausedWithTime('')), findsOneWidget);
+      // An overflow would be reported here as a layout error.
+      expect(tester.takeException(), isNull);
+
+      await unmount(tester);
+    });
+
+    testWidgets('the cards show the full mala text without overflow', (
+      tester,
+    ) async {
+      await pumpCounting(tester, locale: ml, size: narrow);
+
+      await tapMala(tester, 3);
+
+      final l = lookupAppLocalizations(ml);
+      // Lifetime, Daily and Session cards: the short Malayalam wording
+      // ("0 മാല"), with no "in" part.
+      expect(find.text(l.malasDone(0)), findsNWidgets(3));
+      expect(find.textContaining('·'), findsNothing);
+      expect(tester.takeException(), isNull);
+
+      await unmount(tester);
+    });
   });
 
   testWidgets('a tap on the mala adds one count and saves the row', (

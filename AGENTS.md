@@ -14,7 +14,7 @@ This file is read by AI agents and LLM coding assistants (Codex, Cursor, Windsur
 | Package / org id (dev) | `com.sreerajp.mantrajapacounter.dev` |
 | Platform(s) | Android (minSdk 29, targetSdk 36, compileSdk 37) |
 | Flutter SDK | 3.50.1 or higher (pinned — check with `flutter --version`) |
-| Dart SDK | `^3.13.0` (Dart 3.14.0 ships with Flutter 3.50.1) |
+| Dart SDK | `^3.13.5` (Dart 3.14.0 ships with Flutter 3.50.1) |
 | Android toolchain | Java 17, AGP 9.4.1, Gradle 9.8.0, Kotlin 2.4.20 (`android.builtInKotlin=false` until all plugins support built-in Kotlin) |
 | State management | `flutter_riverpod` |
 | Navigation | `go_router` |

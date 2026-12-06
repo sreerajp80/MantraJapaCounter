@@ -275,9 +275,6 @@ class AppLocalizationsSa extends AppLocalizations {
   String get labelChants => 'जपाः';
 
   @override
-  String get labelMala => 'माला';
-
-  @override
   String get clearAllHistoryTitle => 'सर्वः सञ्चितः इतिहासः विलोप्यताम् किम्?';
 
   @override
@@ -327,8 +324,37 @@ class AppLocalizationsSa extends AppLocalizations {
   }
 
   @override
-  String malaCount(int count) {
-    return '$count मालाः';
+  String malasDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count मालाः पूर्णाः',
+      one: '1 माला पूर्णा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String malaChantsIn(int count) {
+    return 'अस्यां मालायां $count';
+  }
+
+  @override
+  String malaGoalDone(int done, int target) {
+    return '$done / $target मालाः पूर्णाः';
+  }
+
+  @override
+  String get unitChants => 'जपाः';
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes निमेषाः';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours होराः $minutes निमेषाः';
   }
 
   @override
@@ -433,12 +459,6 @@ class AppLocalizationsSa extends AppLocalizations {
   String get aboutMantraQuote => 'गणेशाय नमः · हरे कृष्ण · दुर्गायै नमः';
 
   @override
-  String get aboutMadeWithPrefix => 'सस्नेहं निर्मितम्';
-
-  @override
-  String get aboutMadeWithSuffix => ' भारततः';
-
-  @override
   String madeWithLove(String heart) {
     return 'सस्नेहं निर्मितम् $heart भारततः';
   }
@@ -472,41 +492,10 @@ class AppLocalizationsSa extends AppLocalizations {
       'इयं सञ्चिका अतिबृहती, अस्य अनुप्रयोगस्य प्रतिलिपिः न भवति।';
 
   @override
-  String get aboutAuthor => 'रचयिता';
-
-  @override
-  String get aboutAuthorValue => 'श्रीराज् पि';
-
-  @override
-  String get aboutEmail => 'विद्युत्पत्रम्';
-
-  @override
-  String get aboutLicense => 'अनुज्ञापत्रम्';
-
-  @override
-  String get aboutLicenseValue =>
-      'सर्वे प्रयुक्ताः तन्त्रांशग्रन्थालयाः विवृतस्रोतांसि (open-source) सन्ति।';
-
-  @override
-  String get aboutAiUsed => 'प्रयुक्त-कृत्रिमबुद्धिः (AI)';
-
-  @override
-  String get aboutAiUsedValue => 'गूगल जेमिनी / एन्थ्रोपिक क्लाउड';
-
-  @override
-  String get aboutIdeUsed => 'प्रयुक्त-विकासपरिवेशः (IDE)';
-
-  @override
-  String get aboutIdeUsedValue => 'वीएस कोड / एन्टीग्रैविटी आईडीई';
-
-  @override
   String get settingsTitle => 'संयोजनानि';
 
   @override
   String get practiceEyebrow => 'साधना';
-
-  @override
-  String get sectionLanguage => 'भाषा';
 
   @override
   String get sectionLanguageSub => 'अनुप्रयोगस्य प्रदर्शभाषा';
@@ -634,9 +623,6 @@ class AppLocalizationsSa extends AppLocalizations {
   String get malaSoundTitle => 'मालाध्वनिप्रकारः';
 
   @override
-  String get malaSoundSub => '१०८ जपानन्तरं पवित्रध्वनिवरणम्';
-
-  @override
   String get soundTempleBell => 'कांस्यमन्दिरघण्टा';
 
   @override
@@ -703,18 +689,6 @@ class AppLocalizationsSa extends AppLocalizations {
   String get brightnessFull => 'पूर्णम्';
 
   @override
-  String get sectionPracticeGuide => 'साधनादर्शनम्';
-
-  @override
-  String get sectionPracticeGuideSub => 'जपसाधनायाः रहस्यम्';
-
-  @override
-  String get howItWorks => 'साधनापद्धतिः';
-
-  @override
-  String get howItWorksSub => 'गणकस्य सौम्योपयोगः';
-
-  @override
   String get settingsGuidanceBody =>
       'जपसाधना शान्तमनसा नित्यं करणीया। १०८ मणयः एकां सम्पूर्णां मालां सूचयन्ति।';
 
@@ -759,38 +733,6 @@ class AppLocalizationsSa extends AppLocalizations {
   String get helpTitle => 'साहाय्यम्';
 
   @override
-  String get helpCountingTitle => 'जपगणना';
-
-  @override
-  String get helpCountingBody =>
-      'फलकस्य यत्र कुत्रापि स्पृष्ट्वा गणनां कर्तुं शक्नुवन्ति।';
-
-  @override
-  String get helpUndoTitle => 'पूर्ववत्करणम्';
-
-  @override
-  String get helpUndoBody =>
-      'प्रमादस्पर्शस्य निराकरणाय पूर्ववत्-चिह्नं स्पृशन्तु।';
-
-  @override
-  String get helpTimerTitle => 'समयमापकम्';
-
-  @override
-  String get helpTimerBody => 'जपसत्रस्य कालावधिः स्वयमेव गण्यते।';
-
-  @override
-  String get helpResetTitle => 'पुनःस्थापनम्';
-
-  @override
-  String get helpResetBody =>
-      'सत्रं समग्रगणकं वा पुनःस्थापयितुं पुनःस्थापनविकल्पं चिनोतु।';
-
-  @override
-  String cardChantsMala(int malas) {
-    return 'जपाः · $malas मालाः';
-  }
-
-  @override
   String get cardComplete => 'सम्पूर्णम्';
 
   @override
@@ -807,16 +749,6 @@ class AppLocalizationsSa extends AppLocalizations {
   @override
   String cardChants(String count) {
     return '$count जपाः';
-  }
-
-  @override
-  String cardMala(int count) {
-    return '$count मालाः';
-  }
-
-  @override
-  String cardMalaProgress(int current, int target) {
-    return '$current / $target मालाः';
   }
 
   @override
@@ -1782,9 +1714,6 @@ class AppLocalizationsSa extends AppLocalizations {
 
   @override
   String get settingsLanguageTitle => 'भाषा';
-
-  @override
-  String get settingsLanguageSub => 'अनुप्रयोगस्य भाषा लिपिः सङ्ख्यापद्धतिः च';
 
   @override
   String get settingsPermissionsTitle => 'अनुमतयः';

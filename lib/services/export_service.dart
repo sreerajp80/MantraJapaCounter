@@ -222,7 +222,8 @@ class ExportService {
   // ──────────────────────────── Selective Import ─────────────────────────────
 
   /// Parses JSON and imports only the selected counters (by ID) and their
-  /// sessions. Uses merge strategy — existing data is not deleted.
+  /// sessions. A chosen counter that already exists here is replaced by the
+  /// received copy (its history too); other counters are not touched.
   ///
   /// Throws [EncryptedExportException] if the file is encrypted.
   Future<void> importSelectedFromJson(
